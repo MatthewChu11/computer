@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f6f5e">
+<title>計算機概論 複習</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--sub:#6b6b70;--line:#e4e2dc;--accent:#2f6f5e;--accent-soft:#e3efe9;--ok:#2f7d4a;--ok-soft:#e2f2e7;--bad:#b23a3a;--bad-soft:#f7e1e1;--hw:#a87612;--hw-soft:#faf0d7;--warn:#b5562b;--warn-soft:#f8e8df}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f21;--ink:#ececec;--sub:#9a9aa0;--line:#333336;--accent:#6cc2a5;--accent-soft:#1e3a31;--ok:#6fcf8f;--ok-soft:#1d3526;--bad:#ef8080;--bad-soft:#3d2323;--hw:#e8bd5c;--hw-soft:#3a3020;--warn:#e59a73;--warn-soft:#3a2a20}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:17px;line-height:1.75;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:18px;margin:0;font-weight:700}
+.sw{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);user-select:none}
+.sw input{display:none}
+.sw .track{width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;transition:.2s}
+.sw .track::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw input:checked+.track{background:var(--hw)}
+.sw input:checked+.track::after{left:20px}
+main{padding:14px 14px 20px;max-width:680px;margin:0 auto}
+h2{font-size:15px;color:var(--accent);margin:26px 4px 10px;letter-spacing:.05em}
+h2:first-child{margin-top:6px}
+h3{font-size:14px;color:var(--sub);margin:18px 4px 8px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.meta{display:flex;gap:6px;align-items:center;margin-bottom:4px;font-size:13px;color:var(--sub)}
+.tag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--hw-soft);color:var(--hw)}
+.term{font-weight:700;font-size:18px}
+.note{margin-top:10px;font-size:14px;background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:8px 10px;line-height:1.6}
+.tip{margin-top:10px;font-size:14px;background:var(--accent-soft);border-radius:8px;padding:8px 10px;line-height:1.6}
+b{color:var(--accent)}
+.blank{display:inline-block;min-width:2.5em;background:var(--accent-soft);border-bottom:2px solid var(--accent);border-radius:4px;padding:0 4px;margin:0 2px;cursor:pointer;line-height:1.5}
+.blank>span{visibility:hidden}
+.blank.show>span{visibility:visible;color:var(--accent);font-weight:700}
+details summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;margin-top:4px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸ ";}
+details[open] summary::before{content:"▾ ";}
+details .ans{margin-top:6px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;line-height:1.5}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft)}
+ul.pts{margin:8px 0 0;padding-left:1.2em;font-size:15px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.hint{font-size:13px;color:var(--sub)}
+button{font:inherit}
+.btn{border:none;border-radius:12px;padding:12px 16px;font-size:16px;font-weight:600;background:var(--accent);color:#fff;cursor:pointer}
+.btn.ghost{background:var(--accent-soft);color:var(--accent)}
+.btn.sm{padding:7px 12px;font-size:14px;border-radius:10px}
+.btn.wide{width:100%}
+.seg{display:flex;background:var(--line);border-radius:10px;padding:3px;gap:3px;margin:6px 0 14px}
+.seg button{flex:1;border:none;background:transparent;padding:8px 4px;border-radius:8px;font-size:14px;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--card);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.label{font-size:14px;color:var(--sub);margin:4px 2px 0}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:4px 0 14px}
+.progress>div{height:100%;background:var(--accent);transition:width .25s}
+.qtext{font-size:18px;font-weight:600;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:9px;font-size:16px;line-height:1.55;cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default;color:var(--ink);opacity:1}
+.exp{font-size:15px;background:var(--accent-soft);border-radius:10px;padding:10px 12px;margin:4px 0 14px}
+.big{font-size:44px;font-weight:800;text-align:center;margin:10px 0 0}
+.center{text-align:center}
+.flash{min-height:260px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;position:relative}
+.flash .side{font-size:12px;color:var(--sub);position:absolute;top:10px;right:14px}
+.flash .front{font-size:21px;font-weight:700;text-align:center}
+.flash .front.long{font-size:17px;font-weight:500;text-align:left}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.btn.bad{background:var(--bad-soft);color:var(--bad)}
+.btn.ok{background:var(--ok-soft);color:var(--ok)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav button{flex:1;border:none;background:none;padding:9px 0 8px;font-size:12px;color:var(--sub);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button .ic{font-size:20px;line-height:1.2}
+nav button.on{color:var(--accent);font-weight:700}
+.wrongnum{color:var(--bad);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>計算機概論 複習</h1>
+  <label class="sw"><span>只看作業 ✓</span><input type="checkbox" id="hwToggle"><span class="track"></span></label>
+</header>
+<main id="app"></main>
+<nav>
+  <button data-tab="review"><span class="ic">📖</span>複習</button>
+  <button data-tab="quiz"><span class="ic">✏️</span>選擇測驗</button>
+  <button data-tab="flash"><span class="ic">🃏</span>閃卡</button>
+</nav>
+
+<script>
+/* ===================== 題庫資料 ===================== */
+const L1='10–13 講', L2='14–18 講';
+
+const FILL=[
+ {id:'f1',lec:L1,no:1,hw:0,t:'[[網際網路（Internet）]]是世界上最大的網路，由成千上萬個大小網路連接而成，所有電腦設備經由標準化的通訊協定[[TCP/IP]]互相連結，以達到資源共享的目的。'},
+ {id:'f2',lec:L1,no:2,hw:1,t:'[[網域名稱系統（DNS）]]是網際網路的一項服務，是可以將網域名稱和 IP 位址相互對應的分散式資料庫。通用頂級網域名稱中組織類別代碼[[gov]]代表政府機構，[[com]]代表商業公司，[[edu]]代表教育單位。'},
+ {id:'f3',lec:L1,no:3,hw:0,t:'IPv4 的 IP 位址是由[[32]]個位元組成，IPv6 的位址是由[[128]]個位元組成。'},
+ {id:'f4',lec:L1,no:4,hw:0,t:'第五代行動通訊網路（5G）分為兩種頻段，第一個頻段為[[Sub 6GHz]]窄頻技術，應用頻率為 6GHz 以下，其特性是低功耗、覆蓋能力廣；第二個頻段為[[毫米波（mmWave）]]寬頻技術，應用頻率為 24GHz 以上，其傳輸速度快，具有空氣損耗大、容易被干擾、穿透力強等特性。',
+  note:'課本寫毫米波「穿透力強」，但已查證：毫米波波長短，穿透力是<b>弱</b>的，一片樹葉、一張紙都可能擋住訊號。填空照課本答，是非題要多留意。'},
+ {id:'f5',lec:L1,no:5,hw:0,t:'行動商務（M-Commerce）是指用戶使用各種行動裝置，透過無線通訊的方式，從事商品、服務、資訊及知識的交易和交換，依使用對象的不同，可分為[[個人服務（B2C）]]與[[商業服務（B2B）]]兩種型態。'},
+ {id:'f6',lec:L1,no:6,hw:0,t:'電子商務依銷售對象做分類，可以大略區分成五大模式，其中[[顧客對顧客（C2C）]]是指消費者間的商品交易為主；[[企業對政府（B2G）]]是指企業與政府的商務往來，政府部門採用電子化的方式，來縮短與廠商進行採購的流程。'},
+ {id:'f7',lec:L1,no:7,hw:0,t:'比特幣（Bitcoin）是一種點對點的數位貨幣，使用[[區塊鏈技術（Blockchain）]]記載交易資料，形成了一個去中心化、可信賴追蹤交易的虛擬支付系統。'},
+ {id:'g1',lec:L2,no:1,hw:1,t:'資訊安全三原則（簡稱 CIA）是指資訊的[[機密性（Confidentiality）]]、[[完整性（Integrity）]]與[[可用性（Availability）]]。'},
+ {id:'g2',lec:L2,no:2,hw:0,t:'資料安全機制的目標有[[可歸責性（Accountability）]]、[[鑑別性（Authenticity）]]、[[不可否認性（Non-repudiation）]]與[[可靠性]]。',
+  note:'照片中最後的「可靠性」只拍到一半。已查證：臺北市政府的資安文件也把鑑別性、可歸責性、不可否認性及可靠度列為資訊安全的相關特性，所以補「可靠性」是合理的，但還是請對一下課本。'},
+ {id:'g5',lec:L2,no:5,hw:0,t:'軟體（Software）……控制電腦的運作，其類型可分為[[系統軟體]]與[[應用軟體]]兩大類。',
+  note:'照片只拍到這題的後半段，前半段請對照課本。'},
+ {id:'g6',lec:L2,no:6,hw:1,t:'HTTP 是以[[主從式]]架構運作，用戶端透過瀏覽器查看網頁的內容，網頁內的所有資訊均由[[統一資源識別元（URI）]]標誌。'},
+ {id:'g7',lec:L2,no:7,hw:1,t:'直接存取檔透過資料記錄的[[鍵值（key）]]與[[雜湊函數（hash function）]]，直接計算該筆資料記錄在儲存裝置中的位址，並直接對儲存在該位址的資料記錄進行存取。'},
+ {id:'g8',lec:L2,no:8,hw:1,t:'網路根據其連接設備與所涵蓋的地理範圍，可分為[[區域網路]]、[[都會網路]]與[[廣域網路]]等三種。'},
+ {id:'g9',lec:L2,no:9,hw:1,t:'電腦系統會將資料進行層級化分為[[位元]]、[[位元組]]、[[字組]]、[[資料欄]]、[[資料記錄]]、[[資料檔]]與[[資料庫]]，上層的資料都是由下層的單一個或多個項目所組成。',
+  tip:'口訣：<b>位 → 位元組 → 字 → 欄 → 記錄 → 檔 → 庫</b>（由小到大）'}
+];
+
+const TERMS=[
+ {id:'n1',lec:L1,no:1,hw:0,term:'TCP/IP',d:'是一組**層級式**、**多協定**（IP、TCP、UDP、HTTP 等）的組合，它定義了資料要怎麼從網路一端**繞送到另一端**，並且確保傳送資料的**正確性**。'},
+ {id:'n2',lec:L1,no:2,hw:1,term:'URL',d:'**統一資源定位器**（URL）用來表示網路上資源的位址（俗稱**網址**），網路上的每個資源都有其**獨一無二**的位址。URL 主要由**傳輸協定**、**主機位址**、**埠號**（Port number）、**路徑**所組成。',
+  tip:'例：<b>https</b>://<b>www.example.com</b>:<b>443</b>/<b>news</b><br>→ 傳輸協定 / 主機位址 / 埠號 / 路徑'},
+ {id:'n3',lec:L1,no:3,hw:0,term:'虛擬化（Virtualization）',d:'是一種**資源管理技術**，經由一個**中介軟體**的運作，讓使用者的軟體存取中介軟體建立的**虛擬資源**，而**不會直接存取**系統的硬體資源。'},
+ {id:'n4',lec:L1,no:4,hw:1,term:'電子商務（E-Commerce）',d:'是指利用**網際網路**，從事商品或服務的**銷售、交換**等，將商品交易的空間，從**實體店面**轉移到**網路平台**上進行。'},
+ {id:'n5',lec:L1,no:5,hw:0,term:'虛擬貨幣（Crypto Currency）',d:'或稱**加密貨幣**，是在虛擬貨幣社群內使用的貨幣，**不受政府機構直接控制**，不限特定國家或地區發行，只能使用**電子的方式**進行交易、轉移、儲存，且**不存在實體**、不需要進行兌換或支付高額的手續費，即可**全世界通用**。'},
+ {id:'n6',lec:L1,no:6,hw:0,term:'物聯網（IoT）',d:'把所有物品透過網路**串聯在一起**，藉由廣泛地在物件中嵌入**短距離無線收發器**，以達到**隨時、隨地、隨物**進行資訊交換的功能，實現**識別、定位、監控和管理**等目的。'},
+ {id:'n7',lec:L2,no:7,hw:1,term:'廣域網路（WAN）',d:'其連接設備與所涵蓋的範圍能跨越**廣大的地理區域**，涵蓋 **10 公里以上**，最典型的廣域網路是**公眾交換電話網路（PSTN）**。',
+  note:'「10 公里以上」是這本書的說法。其他資料的分法不太一樣，例如有些把都會網路（MAN）定為數公里到數十公里，WAN 則是跨越不同城市、國家。考試照課本寫 10 公里。'},
+ {id:'n8',lec:L2,no:8,hw:1,term:'網路拓樸',d:'是電腦與設備相連所形成的**布署方式**，也就是網路的「**形狀**」，不同的網路形狀直接影響網路的**特性與適用**範圍。',
+  note:'照片最後幾個字被切掉，結尾請對照課本。'}
+];
+
+const ESSAY=[
+ {id:'q1',lec:L1,no:1,hw:0,q:'請簡述 TCP 與 UDP 的功能，兩者有何異同？',
+  a:'**TCP**（Transmission Control Protocol）協定是**傳輸層**的協定，其主要功能是將資料分割成較小封包，以便於傳輸，提供了一個可靠的**連線導向**（Connection Oriented）的資料傳輸機制，要求資料被**正確傳送**；**UDP**（User Datagram Protocol）協定也是**傳輸層**的協定，是一個**非連線型**（Connectionless）的資料傳輸服務，只要求將資料傳送出去，並**不保證正確傳遞**或是確認任何資料封包的**順序**。',
+  table:[['','TCP','UDP'],['所在層','傳輸層','傳輸層'],['連線方式','連線導向','非連線型'],['正確性','要求正確傳送','不保證正確傳遞'],['封包順序','會確認','不確認']],
+  tip:'<b>同</b>：都是傳輸層協定。<b>異</b>：TCP 可靠、連線導向；UDP 不可靠、非連線型。'},
+ {id:'q2',lec:L1,no:2,hw:1,q:'請簡述無線感測網路（WSN），並列出其應用的例子。',
+  a:'無線感測網路（Wireless Sensor Networks）是一種由**資料蒐集點（Sink）**、**感測器（Sensor）**和**無線網路**構成，用以**偵測周遭環境變化**狀況的網路系統。無線感測網路可解決過去實體線路傳輸面臨的問題，克服如**高溫危險區域**架設線路的困難，**省去布線後的定期維護成本**，無線感測網路具備**自我組織、修復網路**的能力，且**機動性高**，感測節點**布建容易**，可運用在如水文、氣溫、生態、居家照護、土石流、橋梁、戰場、地質等環境監控任務。',
+  pts:['<b>組成</b>：Sink（資料蒐集點）＋ Sensor（感測器）＋ 無線網路','<b>用途</b>：偵測周遭環境變化','<b>優點</b>：免實體布線（高溫危險區）、省維護成本、自我組織修復、機動性高、布建容易','<b>應用</b>：水文、氣溫、生態、居家照護、土石流、橋梁、戰場、地質']},
+ {id:'q3',lec:L1,no:3,hw:0,q:'請簡述 HTTP 協定與 HTTPS 協定兩者有何差異。',
+  a:'**超文本傳輸協定（HTTP）**是架構於 TCP/IP 協定之上的一種**應用層**通訊協定，用戶端的網頁瀏覽器向伺服器發出請求（Request），伺服器將用戶端需要的資料回傳（Response）給網頁瀏覽器使用，通常是透過 **80 埠**往返網頁瀏覽器與伺服器之間，伺服器與瀏覽器間直接透過**明文**進行資料傳輸，在非安全模式下進行互動交談，網址以 http 開頭。若是運用在支付交易與敏感資訊的傳輸，則可以使用**超文本傳輸安全協定（HTTPS）**，HTTPS 加入 **SSL 協定**做為安全憑證，因此透過加密機制後傳輸的內容是**密文**，能夠防止資料竊取者直接看到傳輸中的資料，是相對安全的資料傳輸方法，網址是以 https 開頭，通常是使用 **443 埠**。',
+  table:[['','HTTP','HTTPS'],['埠號','80','443'],['傳輸內容','明文','密文（加密）'],['安全機制','無（非安全模式）','加入 SSL 憑證'],['網址開頭','http://','https://'],['適用','一般網頁','支付交易、敏感資訊']],
+  note:'課本寫 HTTPS 加入「SSL」。實際上 SSL 已經被淘汰（IETF 的 RFC 7568 明定不得再使用 SSLv3），現在 HTTPS 用的是後繼版本 <b>TLS</b>。考試照課本寫 SSL。'},
+ {id:'q5',lec:L2,no:5,hw:1,q:'請簡述主從式網路（Client/Server）與對等式網路（P2P）這兩者的差異。',
+  a:'在**主從式**（Client/Server）網路中，電腦可以分為**使用端**與**伺服端**，使用端負責**提出需求**，而伺服端負責**提供資料**，彼此**角色不會更動**。一般像是網頁、電子郵件、遠端終端機（Telnet）、FTP 等服務皆使用此種架構。<br><br>在**對等**（Peer-to-Peer，簡稱 P2P）網路中，電腦在網路上的**身分是對等的**，可以是資料提供者，也是資料需求者。P2P 的**架設非常容易**，只須灌 P2P 軟體，它的**安全性與隱私較差**，以及有**網路規模難以擴充**的缺點。',
+  table:[['','主從式','對等式 P2P'],['角色','固定：使用端提需求、伺服端給資料','對等：可提供也可需求'],['例子','網頁、電子郵件、Telnet、FTP','（課本未舉例）'],['架設','—','容易，只須灌 P2P 軟體'],['缺點','—','安全性與隱私較差、規模難擴充']],
+  note:'課本原文寫「使用端負責提出需求，而<b>客戶端</b>負責提供資料」，應該是印錯，正確是<b>伺服端</b>提供資料（上面已更正）。<br>另外，課本說 P2P「網路規模難以擴充」，但多數資料的看法相反：P2P 每多一台電腦就多一份資源，通常被認為<b>比較容易擴充</b>。考試照課本寫，是非題要小心。'}
+];
+
+/* 選擇題：a=正確答案, w=錯誤選項 */
+const MCQ=[
+ {hw:1,q:'DNS（網域名稱系統）的主要功能是什麼？',a:'將網域名稱和 IP 位址相互對應',w:['自動分配 IP 位址給電腦','將網頁內容加密傳輸','將資料分割成較小封包'],e:'DNS 是可將網域名稱與 IP 位址相互對應的分散式資料庫。（自動分配 IP 是 DHCP 的工作）'},
+ {hw:1,q:'DNS 是一種什麼樣的資料庫？',a:'分散式資料庫',w:['集中式資料庫','階層式檔案系統','單機資料庫'],e:'課本：DNS 是可以將網域名稱和 IP 位址相互對應的「分散式資料庫」。'},
+ {hw:1,q:'通用頂級網域中，代表「政府機構」的組織類別代碼是？',a:'gov',w:['com','edu','org'],e:'gov＝政府機構、com＝商業公司、edu＝教育單位。'},
+ {hw:1,q:'通用頂級網域中，代表「教育單位」的是？',a:'edu',w:['gov','com','net'],e:'edu＝教育單位。'},
+ {hw:1,q:'通用頂級網域中，代表「商業公司」的是？',a:'com',w:['gov','edu','int'],e:'com＝商業公司。'},
+ {hw:0,q:'IPv4 的 IP 位址是由幾個位元組成？',a:'32',w:['64','128','16'],e:'IPv4＝32 位元；IPv6＝128 位元。'},
+ {hw:0,q:'IPv6 的位址是由幾個位元組成？',a:'128',w:['32','64','256'],e:'IPv6＝128 位元。'},
+ {hw:0,q:'網際網路上的電腦設備，是經由哪一種標準化通訊協定互相連結？',a:'TCP/IP',w:['NetBEUI','IPX/SPX','Bluetooth'],e:'網際網路經由標準化通訊協定 TCP/IP 互相連結，達到資源共享。'},
+ {hw:0,q:'5G 的 Sub 6GHz 頻段，其特性是？',a:'低功耗、覆蓋能力廣',w:['傳輸速度快、空氣損耗大','應用頻率為 24GHz 以上','屬於寬頻技術'],e:'Sub 6GHz：窄頻、6GHz 以下、低功耗、覆蓋廣。毫米波：寬頻、24GHz 以上、速度快。'},
+ {hw:0,q:'5G 毫米波（mmWave）的應用頻率為？',a:'24GHz 以上',w:['6GHz 以下','2.4GHz','5GHz 以下'],e:'毫米波為寬頻技術，應用頻率 24GHz 以上。'},
+ {hw:0,q:'行動商務（M-Commerce）依使用對象不同，可分為哪兩種型態？',a:'個人服務（B2C）與商業服務（B2B）',w:['C2C 與 B2G','B2G 與 G2C','C2C 與 C2B'],e:'行動商務分為個人服務（B2C）與商業服務（B2B）。'},
+ {hw:0,q:'電子商務模式中的 C2C 是指？',a:'消費者之間的商品交易',w:['企業與政府的商務往來','企業對消費者銷售','企業與企業之間交易'],e:'C2C＝顧客對顧客，以消費者間的商品交易為主。'},
+ {hw:0,q:'電子商務模式中的 B2G 是指？',a:'企業對政府',w:['政府對民眾','企業對企業','顧客對企業'],e:'B2G＝企業對政府，政府用電子化縮短與廠商的採購流程。'},
+ {hw:0,q:'比特幣（Bitcoin）使用什麼技術記載交易資料？',a:'區塊鏈技術（Blockchain）',w:['雲端運算','虛擬化','物聯網'],e:'比特幣用區塊鏈記載交易，形成去中心化、可信賴追蹤交易的虛擬支付系統。'},
+ {hw:1,q:'URL 的中文名稱是？',a:'統一資源定位器',w:['統一資源識別元','網域名稱系統','超文本傳輸協定'],e:'URL＝統一資源定位器（俗稱網址）。注意 URI 是「統一資源識別元」，兩個很像要分清楚。'},
+ {hw:1,q:'URL 主要的組成「不包含」下列哪一項？',a:'MAC 位址',w:['傳輸協定','埠號（Port number）','路徑'],e:'URL 由傳輸協定、主機位址、埠號、路徑組成。'},
+ {hw:1,q:'下列何者最符合「電子商務（E-Commerce）」的定義？',a:'利用網際網路銷售、交換商品或服務，把交易空間從實體店面移到網路平台',w:['只能用行動裝置進行的交易','政府部門以電子化方式採購','使用區塊鏈記錄交易的支付系統'],e:'電子商務：利用網際網路從事商品或服務的銷售、交換，交易空間從實體店面轉移到網路平台。'},
+ {hw:0,q:'關於「虛擬化（Virtualization）」，下列敘述何者正確？',a:'透過中介軟體建立虛擬資源，使用者的軟體不直接存取硬體資源',w:['把一台實體電腦拆成多台實體電腦','一種網路加密協定','讓軟體直接控制實體硬體以提升效能'],e:'虛擬化是資源管理技術，經由中介軟體讓使用者的軟體存取虛擬資源，不直接存取硬體資源。'},
+ {hw:0,q:'關於虛擬貨幣（加密貨幣），下列敘述何者「錯誤」？',a:'由各國中央銀行發行並直接控制',w:['只能使用電子方式交易、轉移、儲存','不存在實體','不限特定國家或地區發行'],e:'虛擬貨幣不受政府機構直接控制，不限特定國家或地區發行。'},
+ {hw:0,q:'物聯網（IoT）是藉由在物件中嵌入什麼，來達到隨時、隨地、隨物交換資訊？',a:'短距離無線收發器',w:['長距離光纖線路','大型伺服器','區塊鏈節點'],e:'物聯網：在物件中嵌入短距離無線收發器，實現識別、定位、監控和管理。'},
+ {hw:0,q:'關於 TCP/IP，下列敘述何者正確？',a:'是一組層級式、多協定的組合',w:['是單一的應用層協定','只包含 TCP 一種協定','只負責加密資料'],e:'TCP/IP 是層級式、多協定（IP、TCP、UDP、HTTP 等）的組合。'},
+ {hw:0,q:'TCP 與 UDP 都屬於哪一層的協定？',a:'傳輸層',w:['應用層','網路層','實體層'],e:'兩者都是傳輸層協定。'},
+ {hw:0,q:'關於 UDP，下列敘述何者正確？',a:'非連線型，不保證正確傳遞或封包順序',w:['連線導向，要求資料正確傳送','屬於應用層協定','會確認每個封包的順序'],e:'UDP：非連線型（Connectionless），只把資料送出去，不保證正確與順序。'},
+ {hw:0,q:'關於 TCP，下列敘述何者正確？',a:'提供可靠的連線導向資料傳輸',w:['非連線型傳輸服務','不保證資料正確傳遞','只負責把資料送出、不確認'],e:'TCP：可靠、連線導向（Connection Oriented），要求資料被正確傳送。'},
+ {hw:1,q:'無線感測網路（WSN）是由哪些部分構成？',a:'資料蒐集點（Sink）、感測器（Sensor）和無線網路',w:['伺服器、路由器和光纖','用戶端、伺服端和瀏覽器','區塊鏈、節點和礦工'],e:'WSN＝Sink＋Sensor＋無線網路，用以偵測周遭環境變化。'},
+ {hw:1,q:'關於無線感測網路（WSN）的優點，下列何者「錯誤」？',a:'必須大量布線，定期維護成本高',w:['具備自我組織、修復網路的能力','機動性高','感測節點布建容易'],e:'WSN 可省去布線後的定期維護成本。'},
+ {hw:1,q:'下列何者「不是」課本列出的無線感測網路應用？',a:'網路銀行轉帳',w:['土石流監測','居家照護','橋梁監測'],e:'WSN 應用：水文、氣溫、生態、居家照護、土石流、橋梁、戰場、地質等環境監控。'},
+ {hw:0,q:'HTTP 通常使用哪一個埠號？',a:'80',w:['443','21','25'],e:'HTTP＝80 埠；HTTPS＝443 埠。'},
+ {hw:0,q:'HTTPS 通常使用哪一個埠號？',a:'443',w:['80','8080','23'],e:'HTTPS＝443 埠。'},
+ {hw:0,q:'HTTPS 加入了哪一種協定做為安全憑證？',a:'SSL',w:['FTP','UDP','DNS'],e:'HTTPS 加入 SSL 協定，傳輸內容為密文。（課本說法；現在實際使用的是 SSL 的後繼版本 TLS）'},
+ {hw:0,q:'HTTP 在伺服器與瀏覽器之間傳輸資料的方式是？',a:'明文傳輸',w:['密文傳輸','SSL 加密傳輸','點對點加密'],e:'HTTP 直接以明文傳輸，HTTPS 才是密文。'},
+ {hw:1,q:'資訊安全三原則（CIA）「不包含」下列何者？',a:'不可否認性',w:['機密性','完整性','可用性'],e:'CIA＝機密性（Confidentiality）、完整性（Integrity）、可用性（Availability）。不可否認性是「資料安全機制目標」。'},
+ {hw:1,q:'CIA 中的 Integrity 是指？',a:'完整性',w:['機密性','可用性','鑑別性'],e:'Integrity＝完整性。'},
+ {hw:1,q:'CIA 中的 Confidentiality 是指？',a:'機密性',w:['完整性','可用性','可歸責性'],e:'Confidentiality＝機密性。'},
+ {hw:1,q:'CIA 中的 Availability 是指？',a:'可用性',w:['可靠性','機密性','鑑別性'],e:'Availability＝可用性。'},
+ {hw:0,q:'下列何者「不是」資料安全機制的目標？',a:'擴充性',w:['可歸責性','不可否認性','鑑別性'],e:'資料安全機制目標：可歸責性、鑑別性、不可否認性、可靠性。'},
+ {hw:1,q:'HTTP 是以何種架構運作？',a:'主從式',w:['對等式（P2P）','環狀式','匯流排式'],e:'HTTP 以主從式架構運作，用戶端透過瀏覽器查看網頁。'},
+ {hw:1,q:'網頁內的所有資訊均由什麼標誌？',a:'統一資源識別元（URI）',w:['網域名稱系統（DNS）','IP 位址','MAC 位址'],e:'網頁內所有資訊均由 URI（統一資源識別元）標誌。'},
+ {hw:1,q:'直接存取檔是透過資料記錄的什麼，直接計算資料在儲存裝置中的位址？',a:'鍵值（key）與雜湊函數（hash function）',w:['索引與指標','循序搜尋與排序','主鍵與外來鍵'],e:'直接存取檔＝鍵值（key）＋雜湊函數（hash function）算出位址直接存取。'},
+ {hw:1,q:'網路依連接設備與涵蓋的地理範圍，可分為哪三種？',a:'區域網路、都會網路、廣域網路',w:['星狀、環狀、匯流排','主從式、對等式、混合式','有線、無線、光纖'],e:'LAN（區域）、MAN（都會）、WAN（廣域）。星狀/環狀/匯流排是「網路拓樸」。'},
+ {hw:1,q:'電腦資料層級化，由小到大的正確順序是？',a:'位元→位元組→字組→資料欄→資料記錄→資料檔→資料庫',w:['位元組→位元→字組→資料欄→資料記錄→資料檔→資料庫','位元→位元組→資料欄→字組→資料記錄→資料檔→資料庫','位元→位元組→字組→資料記錄→資料欄→資料檔→資料庫'],e:'口訣：位 → 位元組 → 字 → 欄 → 記錄 → 檔 → 庫。'},
+ {hw:1,q:'資料層級中，介於「資料欄」與「資料檔」之間的是？',a:'資料記錄',w:['字組','位元組','資料庫'],e:'資料欄 → 資料記錄 → 資料檔。'},
+ {hw:1,q:'資料層級中，介於「位元組」與「資料欄」之間的是？',a:'字組',w:['位元','資料記錄','資料檔'],e:'位元組 → 字組 → 資料欄。'},
+ {hw:1,q:'依課本，廣域網路（WAN）涵蓋的範圍為？',a:'10 公里以上',w:['1 公里以內','同一棟建築物內','100 公尺以內'],e:'WAN 能跨越廣大地理區域，涵蓋 10 公里以上。（這是課本的數字，各教科書的分界不一定相同）'},
+ {hw:1,q:'最典型的廣域網路是？',a:'公眾交換電話網路（PSTN）',w:['區域網路（LAN）','藍牙網路','校園網路'],e:'最典型的 WAN 是 PSTN。'},
+ {hw:1,q:'「網路拓樸」是指？',a:'電腦與設備相連所形成的布署方式，也就是網路的「形狀」',w:['網路的傳輸速度','網址的組成方式','資料的加密方式'],e:'網路拓樸＝網路的「形狀」，會影響網路的特性與適用範圍。'},
+ {hw:1,q:'關於主從式（Client/Server）網路，下列敘述何者正確？',a:'使用端提出需求、伺服端提供資料，角色不會更動',w:['每台電腦的角色可以任意互換','每台電腦既是提供者也是需求者','只須安裝 P2P 軟體即可架設'],e:'主從式角色固定；角色對等、只須灌軟體的是 P2P。'},
+ {hw:1,q:'下列何者「不是」課本舉例使用主從式架構的服務？',a:'比特幣交易網路',w:['電子郵件','遠端終端機（Telnet）','FTP'],e:'課本例子：網頁、電子郵件、Telnet、FTP。比特幣是點對點（P2P）。'},
+ {hw:1,q:'依課本，對等式網路（P2P）的缺點是？',a:'安全性與隱私較差、網路規模難以擴充',w:['架設困難、需要專用伺服器','角色固定無法改變','只能用於網頁瀏覽'],e:'P2P：架設容易，但安全性與隱私較差、規模難擴充（這是課本的說法；實務上 P2P 通常被認為比較容易擴充）。'},
+ {hw:0,q:'軟體的類型可分為哪兩大類？',a:'系統軟體與應用軟體',w:['硬體與韌體','開放軟體與封閉軟體','單機軟體與網路軟體'],e:'軟體分為系統軟體與應用軟體。'}
+].map((q,i)=>({...q,id:'m'+i}));
+
+/* ===================== 工具 ===================== */
+const store={get(k,d){try{const v=localStorage.getItem('cc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('cc_'+k,JSON.stringify(v))}catch(e){}}};
+const app=document.getElementById('app');
+const md=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const blanks=(t,show)=>md(t).replace(/\[\[(.+?)\]\]/g,(m,a)=>`<span class="blank${show?' show':''}" onclick="event.stopPropagation();this.classList.toggle('show')"><span>${a}</span></span>`);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const hwTag=h=>h?'<span class="tag">✓ 作業</span>':'';
+const tableHTML=t=>t?`<table>${t.map((r,i)=>`<tr>${r.map(c=>i===0?`<th>${c}</th>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`:'';
+const extras=x=>(x.pts?`<ul class="pts">${x.pts.map(p=>`<li>${p}</li>`).join('')}</ul>`:'')+tableHTML(x.table)+(x.tip?`<div class="tip">💡 ${x.tip}</div>`:'')+(x.note?`<div class="note">⚠ ${x.note}</div>`:'');
+
+let hwOnly=store.get('hw',false);
+let wrong=new Set(store.get('wrong',[]));
+let tab=store.get('tab','review');
+const hwToggle=document.getElementById('hwToggle');
+hwToggle.checked=hwOnly;
+hwToggle.onchange=()=>{hwOnly=hwToggle.checked;store.set('hw',hwOnly);quiz=null;deck=null;render()};
+const f=arr=>hwOnly?arr.filter(x=>x.hw):arr;
+
+/* ===================== 複習 ===================== */
+let showAll=false;
+function renderReview(){
+  let h=`<div class="bar"><button class="btn sm ghost" onclick="showAll=!showAll;render()">${showAll?'隱藏全部答案':'顯示全部答案'}</button><span class="hint">點空格／點「看答案」可單獨顯示</span></div>`;
+  for(const lec of [L1,L2]){
+    const fi=f(FILL).filter(x=>x.lec===lec), te=f(TERMS).filter(x=>x.lec===lec), es=f(ESSAY).filter(x=>x.lec===lec);
+    if(!fi.length&&!te.length&&!es.length) continue;
+    h+=`<h2>■ ${lec}</h2>`;
+    if(fi.length){h+='<h3>【填空題】</h3>';fi.forEach(x=>h+=`<div class="card"><div class="meta">第 ${x.no} 題 ${hwTag(x.hw)}</div>${blanks(x.t,showAll)}${extras(x)}</div>`)}
+    if(te.length){h+='<h3>【名詞解釋】</h3>';te.forEach(x=>h+=`<div class="card"><div class="meta">第 ${x.no} 題 ${hwTag(x.hw)}</div><div class="term">${x.term}</div><details ${showAll?'open':''}><summary>看答案</summary><div class="ans">${md(x.d)}${extras(x)}</div></details></div>`)}
+    if(es.length){h+='<h3>【問答題】</h3>';es.forEach(x=>h+=`<div class="card"><div class="meta">第 ${x.no} 題 ${hwTag(x.hw)}</div><div class="term" style="font-size:17px">${x.q}</div><details ${showAll?'open':''}><summary>看答案</summary><div class="ans">${md(x.a)}${extras(x)}</div></details></div>`)}
+  }
+  app.innerHTML=h;
+}
+
+/* ===================== 選擇測驗 ===================== */
+let quiz=null, qRange=store.get('qRange','all'), qCount=store.get('qCount',20);
+function poolFor(r){ if(r==='wrong') return MCQ.filter(q=>wrong.has(q.id)); return f(MCQ); }
+function renderQuizHome(){
+  const n=poolFor(qRange).length;
+  app.innerHTML=`<div class="card">
+   <div class="term">選擇題測驗</div>
+   <div class="hint">題目與選項每次都會隨機排列。答錯的題目會自動放進錯題本，答對就移出。</div>
+   <div class="label">範圍</div>
+   <div class="seg">
+     <button class="${qRange==='all'?'on':''}" onclick="setR('all')">${hwOnly?'作業題':'全部'}（${f(MCQ).length}）</button>
+     <button class="${qRange==='wrong'?'on':''}" onclick="setR('wrong')">錯題本（<span class="wrongnum">${wrong.size}</span>）</button>
+   </div>
+   <div class="label">題數</div>
+   <div class="seg">${[10,20,0].map(c=>`<button class="${qCount===c?'on':''}" onclick="setC(${c})">${c||'全部'}</button>`).join('')}</div>
+   <button class="btn wide" ${n?'':'disabled style="opacity:.5"'} onclick="startQuiz()">開始測驗（${qCount&&qCount<n?qCount:n} 題）</button>
+   ${wrong.size?`<div class="center" style="margin-top:12px"><button class="btn sm ghost" onclick="if(this.dataset.c){wrong.clear();store.set('wrong',[]);render()}else{this.dataset.c=1;this.textContent='再按一次確認清空'}">清空錯題本</button></div>`:''}
+  </div>
+  <div class="hint" style="padding:0 6px">右上角「只看作業 ✓」打開時，只會出作業相關的題目。</div>`;
+}
+function setR(r){qRange=r;store.set('qRange',r);render()}
+function setC(c){qCount=c;store.set('qCount',c);render()}
+function startQuiz(ids){
+  let pool=ids?MCQ.filter(q=>ids.includes(q.id)):poolFor(qRange);
+  pool=shuffle(pool); if(!ids&&qCount) pool=pool.slice(0,qCount);
+  quiz={qs:pool.map(q=>({...q,opts:shuffle([q.a,...q.w])})),i:0,score:0,picked:null,missed:[]};
+  render();
+}
+function renderQ(){
+  if(quiz.i>=quiz.qs.length) return renderResult();
+  const q=quiz.qs[quiz.i], done=quiz.picked!==null;
+  let h=`<div class="bar" style="justify-content:space-between"><span class="hint">第 ${quiz.i+1} / ${quiz.qs.length} 題 ${hwTag(q.hw)}</span><span class="hint">答對 ${quiz.score}</span></div>
+  <div class="progress"><div style="width:${quiz.i/quiz.qs.length*100}%"></div></div>
+  <div class="qtext">${q.q}</div>`;
+  q.opts.forEach((o,k)=>{
+    let cls='opt'; if(done){ if(o===q.a) cls+=' right'; else if(k===quiz.picked) cls+=' wrong'; }
+    h+=`<button class="${cls}" ${done?'disabled':''} onclick="pick(${k})">${'ABCD'[k]}. ${o}</button>`;
+  });
+  if(done){
+    const ok=q.opts[quiz.picked]===q.a;
+    h+=`<div class="exp"><b style="color:${ok?'var(--ok)':'var(--bad)'}">${ok?'答對了！':'答錯了，正解是：'+q.a}</b><br>${q.e}</div>
+    <button class="btn wide" onclick="quiz.i++;quiz.picked=null;render();scrollTo(0,0)">${quiz.i+1<quiz.qs.length?'下一題 →':'看成績'}</button>`;
+  } else h+=`<div class="center" style="margin-top:10px"><button class="btn sm ghost" onclick="if(this.dataset.c){quiz=null;render()}else{this.dataset.c=1;this.textContent='再按一次結束'}">結束測驗</button></div>`;
+  app.innerHTML=h;
+}
+function pick(k){
+  if(quiz.picked!==null) return;
+  const q=quiz.qs[quiz.i]; quiz.picked=k;
+  if(q.opts[k]===q.a){quiz.score++;wrong.delete(q.id)} else {wrong.add(q.id);quiz.missed.push(q.id)}
+  store.set('wrong',[...wrong]); render();
+}
+function renderResult(){
+  const n=quiz.qs.length, pct=Math.round(quiz.score/n*100);
+  const msg=pct>=90?'太強了，可以上考場了 🎉':pct>=70?'不錯！再把錯的看一遍 💪':'多練幾次，先從錯題開始 📚';
+  app.innerHTML=`<div class="card center"><div class="hint">測驗結束</div><div class="big">${quiz.score} / ${n}</div><div style="font-size:20px;font-weight:700">${pct} 分</div><p>${msg}</p>
+  ${quiz.missed.length?`<button class="btn wide" onclick="startQuiz(${JSON.stringify(quiz.missed).replace(/"/g,"'")})">重做這次錯的 ${quiz.missed.length} 題</button><div style="height:10px"></div>`:''}
+  <button class="btn wide ghost" onclick="quiz=null;render()">回測驗首頁</button></div>
+  ${quiz.missed.length?'<h3>這次答錯的題目</h3>'+quiz.qs.filter(q=>quiz.missed.includes(q.id)).map(q=>`<div class="card"><div style="font-weight:600">${q.q}</div><div style="color:var(--ok);font-weight:700">✔ ${q.a}</div><div class="hint">${q.e}</div></div>`).join(''):''}`;
+}
+
+/* ===================== 閃卡 ===================== */
+let deck=null, fType=store.get('fType','all'), flipped=false;
+function buildDeck(){
+  let items=[];
+  if(fType==='all'||fType==='term') items.push(...f(TERMS).map(x=>({k:'term',x})));
+  if(fType==='all'||fType==='essay') items.push(...f(ESSAY).map(x=>({k:'essay',x})));
+  if(fType==='all'||fType==='fill') items.push(...f(FILL).map(x=>({k:'fill',x})));
+  deck={q:shuffle(items),total:items.length,known:0}; flipped=false;
+}
+function setT(t){fType=t;store.set('fType',t);buildDeck();render()}
+function renderFlash(){
+  if(!deck) buildDeck();
+  let h=`<div class="seg">${[['all','全部'],['term','名詞解釋'],['essay','問答題'],['fill','填空題']].map(([v,l])=>`<button class="${fType===v?'on':''}" onclick="setT('${v}')">${l}</button>`).join('')}</div>`;
+  if(!deck.q.length){
+    h+=`<div class="card center"><div class="big">🎉</div><p>${deck.total?'這疊全部記住了！':'這個範圍沒有卡片'}</p><button class="btn wide" onclick="buildDeck();render()">再來一輪</button></div>`;
+    app.innerHTML=h; return;
+  }
+  const c=deck.q[0], x=c.x;
+  h+=`<div class="bar" style="justify-content:space-between"><span class="hint">剩 ${deck.q.length} 張 · 已記住 ${deck.known} / ${deck.total}</span>${hwTag(x.hw)}</div>
+  <div class="progress"><div style="width:${deck.known/deck.total*100}%"></div></div>
+  <div class="card flash" onclick="flipped=!flipped;render()"><span class="side">${flipped?'背面':'正面 · 點一下翻面'}</span>`;
+  if(c.k==='term') h+= flipped?`<div><div class="term">${x.term}</div>${md(x.d)}${extras(x)}</div>`:`<div class="front">${x.term}</div><div class="hint center">名詞解釋：說出它的定義</div>`;
+  if(c.k==='essay') h+= flipped?`<div><div class="term" style="font-size:16px">${x.q}</div>${md(x.a)}${extras(x)}</div>`:`<div class="front long">${x.q}</div><div class="hint center" style="margin-top:8px">問答題：先自己講一遍重點</div>`;
+  if(c.k==='fill') h+= `<div class="front long">${blanks(x.t,flipped)}</div>${flipped?extras(x):'<div class="hint center" style="margin-top:8px">填空題：想出每個空格</div>'}`;
+  h+=`</div>
+  <div class="row"><button class="btn bad" onclick="later()">還不熟 ↺</button><button class="btn ok" onclick="got()">記住了 ✓</button></div>`;
+  app.innerHTML=h;
+}
+function later(){const c=deck.q.shift();const pos=Math.min(deck.q.length,3+Math.floor(Math.random()*3));deck.q.splice(pos,0,c);flipped=false;render()}
+function got(){deck.q.shift();deck.known++;flipped=false;render()}
+
+/* ===================== 切換 ===================== */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;store.set('tab',tab);render();scrollTo(0,0)});
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+  if(tab==='review') renderReview();
+  else if(tab==='quiz') quiz?renderQ():renderQuizHome();
+  else renderFlash();
+}
+render();
+</script>
+</body>
+</html>
