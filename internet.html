@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>網際網路應用 考前複習</title>
+<meta name="claude:search" content="網際網路應用期末考前複習頁，涵蓋第八到第十五講：線上會議、資訊倫理 PAPA、資安 CIA、電子商務、O2O、付款方式、行動商務、數位學習平台、雲端儲存、ChatGPT、社群經營。可閱讀各講重點，並做 48 題互動選擇題與是非題，即時看解析、統計對錯、只練錯題。外觀像一張答案卡加上紅筆批改。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 安靜、清楚的考前講義，紅筆批改的感覺
+   IDEA: 一張答案卡 + 老師的紅筆
+   PICTURE: 頂端的劃記答案卡，每格是一題，作答後被紅筆/藍筆塗上
+   COLOUR and TYPE: 白紙、墨黑、紅筆 #d42a1f、答案卡藍；Noto Sans TC
+   LAYOUT: 單欄 760px，手機優先；分頁：重點 / 練習 / 易混淆 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111418);--ink:light-dark(#16181d,#e9eaee);--mute:light-dark(#5d626c,#a2a7b2);--line:light-dark(#e2e4e9,#2b3039);--soft:light-dark(#f3f5f9,#1a1e25);--red:light-dark(#d42a1f,#ff6f61);--blue:light-dark(#2f5dab,#8fb0ff);--ok:light-dark(#1f7a4d,#5fd39a);--card:light-dark(#fff,#161a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:28px 0 18px;border-bottom:1px solid var(--line)}
+.top h1{font-size:clamp(28px,6vw,40px);font-weight:900}
+.top p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.sheet{margin-top:18px;background:var(--soft);border-radius:14px;padding:14px}
+.sheet-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.sheet-h b{color:var(--ink);font-size:22px;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(34px,1fr));gap:6px;margin-top:10px}
+.bub{height:34px;border-radius:50%;border:1.5px solid var(--mute);background:var(--card);font-size:12px;font-weight:700;color:var(--mute);padding:0;position:relative}
+.bub.hw{border-color:var(--red)}
+.bub.ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.bub.bad{background:var(--red);border-color:var(--red);color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px}
+.tabs a{flex:1;text-align:center;padding:12px 4px;color:var(--mute);text-decoration:none;font-weight:700;font-size:15px;border-bottom:3px solid transparent;min-height:44px}
+.tabs a.on{color:var(--ink);border-color:var(--red)}
+</style>
+<header class="wrap top">
+  <h1>網際網路應用・考前複習</h1>
+  <p>範圍：第 8、9 講（p.484–485）＋ 第 10–15 講（p.467–470）。紅框圈 = 有打勾的作業題。</p>
+  <div class="sheet">
+    <div class="sheet-h"><span>答案卡・點任一格跳到該題</span><span><b id="sc">0</b> / <span id="tot">0</span> 題答對</span></div>
+    <div class="grid" id="grid"></div>
+    <div class="legend"><span><i style="border:1.5px solid var(--red)"></i>作業題</span><span><i style="background:var(--blue)"></i>答對</span><span><i style="background:var(--red)"></i>答錯</span></div>
+  </div>
+</header>
+<nav class="tabs" id="tabs"><a href="#review" data-v="review">重點複習</a><a href="#quiz" data-v="quiz">題目練習</a><a href="#traps" data-v="traps">易混淆</a></nav>
+
+<style>
+.view{display:none;padding:22px 0 60px}.view.on{display:block}
+.lec{padding:18px 0;border-bottom:1px solid var(--line)}
+.lec h2{font-size:21px;font-weight:900;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.lec h2 small{font-size:13px;font-weight:500;color:var(--mute)}
+.lec ul{margin:10px 0 0;padding-inline-start:1.2em}
+.lec li{margin:5px 0}
+.hw{color:var(--red);font-weight:700;font-size:13px;white-space:nowrap}
+.k{font-weight:700}
+.ans{display:inline-block;font-weight:900;color:var(--blue);white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}
+th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-size:13px}}
+</style>
+<main class="wrap">
+<section class="view" id="v-review">
+
+  <div class="lec"><h2>第 8 講 線上會議 <small>p.484</small></h2>
+    <ul>
+      <li>Google Meet 可輸入<span class="k">會議代碼</span>加入他人發起的會議 → <span class="ans">○</span> <span class="hw">★作業</span></li>
+      <li>常見線上會議平台：<span class="k">Zoom、Google Meet、Microsoft Teams</span>。<span class="k">Adobe Photoshop</span> 是影像編輯軟體，不是會議平台 <span class="hw">★作業</span></li>
+      <li>要用 Google Meet <span class="k">發起</span>會議，通常需先有 <span class="ans">Google 帳號</span></li>
+      <li>第 7 講結尾補充：電子郵件中，<span class="k">伺服器（Server）</span>負責儲存、傳送與管理郵件資料</li>
+    </ul></div>
+
+  <div class="lec"><h2>第 9 講 資訊倫理與資訊財產權 <small>p.484–485</small></h2>
+    <ul>
+      <li>符合資訊財產權：<span class="ans">購買合法軟體並依授權安裝使用</span> <span class="hw">★作業</span></li>
+      <li>不符合的例子：轉傳網路圖片<span class="k">未標示出處</span>、買盜版影片、<span class="k">未經授權</span>下載電子書（就算拿來教學也不行）</li>
+      <li><span class="k">PAPA 理論</span>四大核心：Privacy 隱私權、Accuracy 正確性、Property 財產權、Accessibility 使用權（存取權）</li>
+      <li>陷阱選項：<span class="k">Affordability 可負擔性</span>不屬於 PAPA</li>
+    </ul></div>
+
+  <div class="lec"><h2>第 10 講 資訊安全與個資 <small>p.467</small></h2>
+    <ul>
+      <li>瀏覽網頁、用社群、線上購物都可能讓個資被蒐集 → <span class="ans">○</span> <span class="hw">★作業</span></li>
+      <li>「只要不上網就完全不會外洩個資」→ <span class="ans">×</span>（紙本遺失、電話詐騙、機構外洩都可能）</li>
+      <li>不是社群資安建議的是：<span class="ans">接受所有陌生人好友邀請</span> <span class="hw">★作業</span>；正確做法：不過度分享、定期檢查隱私設定、謹慎回覆個資相關訊息</li>
+    </ul>
+    <table class="stack"><thead><tr><th>CIA</th><th>中文</th><th>被破壞的例子</th></tr></thead><tbody>
+      <tr><td>Confidentiality</td><td>機密性</td><td>資料被未授權的人看到</td></tr>
+      <tr><td>Integrity</td><td>完整性</td><td>資料或網頁被竄改</td></tr>
+      <tr><td>Availability</td><td>可用性</td><td>DDoS 攻擊讓服務連不上</td></tr>
+    </tbody></table></div>
+
+  <div class="lec"><h2>第 11 講 電子商務 <small>p.467–468</small></h2>
+    <ul>
+      <li>「電子商務只能在特定地點進行，受時空限制」→ <span class="ans">×</span> <span class="hw">★作業</span>（優點正是不受時間與空間限制）</li>
+      <li>屬於網路支付：<span class="ans">信用卡線上付款</span>；現金、郵寄支票、面交都不是</li>
+      <li>網路購物優勢：<span class="ans">可輕鬆比較不同商品的價格和規格</span> <span class="hw">★作業</span></li>
+      <li><span class="k">O2O（Online To Offline）</span>：透過線上平台提供資訊、預約或交易，再引導消費者到<span class="k">實體店面</span>接受商品或服務。例：App 訂位、線上買餐券到店使用</li>
+    </ul></div>
+
+  <div class="lec"><h2>第 12 講 付款方式與行動商務 <small>p.468</small></h2>
+    <ul>
+      <li>貨到付款可降低消費者預先付款的疑慮，但商家可能面臨<span class="k">拒收與物流成本增加</span> → <span class="ans">○</span> <span class="hw">★作業</span></li>
+      <li>「規劃付款方式只需考量手續費，不必管消費者偏好」→ <span class="ans">×</span></li>
+      <li>行動商務特色：<span class="ans">用智慧型手機完成商品查詢、付款與交易</span> <span class="hw">★作業</span></li>
+    </ul></div>
+
+  <div class="lec"><h2>第 13 講 數位學習平台 <small>p.469</small></h2>
+    <ul>
+      <li>數位學習主要特色：<span class="ans">學習不受時間與地點限制</span> <span class="hw">★作業</span></li>
+    </ul>
+    <table class="stack"><thead><tr><th>平台</th><th>特色</th><th>考法</th></tr></thead><tbody>
+      <tr><td>Udemy</td><td>自行選購單門課程，技能導向</td><td>利用空閒自學 Python</td></tr>
+      <tr><td>Coursera</td><td>國外知名大學開課，可取得專業證書</td><td>修名校課＋證書 ★作業</td></tr>
+      <tr><td>TOCEC</td><td>臺灣開放式課程暨教育聯盟，臺灣各大學開放式課程</td><td>常當錯誤選項</td></tr>
+      <tr><td>Khan Academy</td><td>可汗學院，非營利、免費</td><td>常當錯誤選項</td></tr>
+    </tbody></table></div>
+
+  <div class="lec"><h2>第 14 講 雲端服務與 AI <small>p.469–470</small></h2>
+    <ul>
+      <li>「Google Drive 的免費空間只給 Drive 用」→ <span class="ans">×</span> <span class="hw">★作業</span>：每個 Google 帳戶 15 GB，由<span class="k">雲端硬碟、Gmail、Google 相簿共用</span></li>
+      <li>ChatGPT 回答看似合理，涉及學術、法律、醫療等重要資訊仍應查證 → <span class="ans">○</span></li>
+      <li>ChatGPT 建構於 <span class="ans">大型語言模型 LLM（Large Language Model）</span> <span class="hw">★作業</span></li>
+      <li>雲端儲存：OneDrive（Microsoft）、Dropbox、iCloud（Apple）、Google Drive；<span class="k">Photoshop 不是</span></li>
+    </ul></div>
+
+  <div class="lec"><h2>第 15 講 社群經營 <small>p.470</small></h2>
+    <ul>
+      <li>善用平台的數據分析工具，可了解貼文成效並調整經營策略 → <span class="ans">○</span></li>
+      <li>經營個人品牌、強化專業形象：<span class="ans">LinkedIn</span></li>
+      <li>遇到負評或公關危機：答案是 <span class="ans">(C)</span>，方向是即時、誠懇回應並說明處理方式；<span class="k">刪除所有留言</span>是錯的</li>
+    </ul>
+    <p class="note">照片中第 15 講第 3 題的 (B)(C)(D) 被手指擋住，只看得到 (A) 與答案 C；題庫裡這題的 B–D 是依答案方向重寫的。</p></div>
+</section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;min-height:40px}
+.chip.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.prog{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.prog div{height:100%;background:var(--blue);transition:width .3s}
+.qc{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.qmeta{font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap}
+.qmeta .t{color:var(--red);font-weight:700}
+.qtext{font-size:18px;font-weight:700;margin:10px 0 14px;line-height:1.5}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:start;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px;margin-bottom:8px;min-height:48px;font-size:16px}
+.opt .l{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--mute);display:grid;place-items:center;font-weight:900;font-size:14px}
+.opt.right{border-color:var(--ok)}.opt.right .l{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--red)}.opt.wrong .l{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.exp{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.exp b{display:block;margin-bottom:2px}
+.exp.y b{color:var(--ok)}.exp.n b{color:var(--red)}
+.nav{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;border:1.5px solid var(--ink);background:var(--card);border-radius:12px;padding:12px;font-weight:700;min-height:48px}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.empty{padding:30px 10px;text-align:center;color:var(--mute)}
+.done{text-align:center;padding:10px 0}
+.done .big{font-size:clamp(44px,12vw,64px);font-weight:900;color:var(--blue);line-height:1}
+.small{font-size:13px;color:var(--mute)}
+.reset{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:13px;margin-top:18px;padding:8px 0}
+</style>
+<section class="view" id="v-quiz">
+  <div class="bar" id="filters"></div>
+  <div class="bar"><button class="chip" id="shuf">題序：依講次</button></div>
+  <div class="prog"><div id="pg" style="width:0"></div></div>
+  <div id="stage"></div>
+  <button class="reset" id="reset">清除所有作答紀錄</button>
+</section>
+
+<section class="view" id="v-traps">
+  <div class="lec"><h2>兩個「A」別搞混</h2>
+    <table class="stack"><thead><tr><th>理論</th><th>四/三個字母</th><th>A 代表</th></tr></thead><tbody>
+      <tr><td>CIA（資安）</td><td>Confidentiality・Integrity・Availability</td><td>Availability 可用性</td></tr>
+      <tr><td>PAPA（資訊倫理）</td><td>Privacy・Accuracy・Property・Accessibility</td><td>Accuracy 正確性、Accessibility 使用權</td></tr>
+    </tbody></table>
+    <p class="note">干擾選項常出現：Control、Compatibility、Connectivity（CIA 的 C 都不是）、Affordability（PAPA 沒有）。</p></div>
+  <div class="lec"><h2>Photoshop 出現兩次</h2>
+    <ul><li>「不是線上會議平台」→ Photoshop</li><li>「不是雲端儲存服務」→ Photoshop</li><li>它是影像編輯／圖片設計軟體</li></ul></div>
+  <div class="lec"><h2>學習平台怎麼選</h2>
+    <ul><li>自己挑、自己買、自學技能（如 Python）→ <span class="ans">Udemy</span></li><li>國外名校課程 ＋ 專業證書 → <span class="ans">Coursera</span></li><li>臺灣各大學開放式課程 → TOCEC；免費非營利 → Khan Academy</li></ul></div>
+  <div class="lec"><h2>是非題的「絕對字眼」</h2>
+    <ul><li>出現「只要…就完全不會」「只能」「只需」「不必」的敘述，這次範圍裡全部是 <span class="ans">×</span></li>
+    <li>出現「都可能」「可協助」「仍應查證」的敘述，全部是 <span class="ans">○</span></li></ul></div>
+  <div class="lec"><h2>O2O 方向</h2>
+    <ul><li>Online → Offline：<span class="k">先線上</span>（資訊、預約、付款），<span class="k">後到實體店</span>取貨或接受服務</li><li>反過來「先在店裡看、回家上網買」不是 O2O</li></ul></div>
+</section>
+</main>
+
+<script>
+{
+const TF=['○ 正確','× 錯誤'];
+const L={8:'第 8 講',9:'第 9 講',10:'第 10 講',11:'第 11 講',12:'第 12 講',13:'第 13 講',14:'第 14 講',15:'第 15 講'};
+// s: 作業 = 課本上打勾的題；課本 = 課本原題未打勾；延伸 = 依課本內容出的變化題
+const Q=[
+{l:8,s:'作業',t:'tf',q:'Google Meet 可以透過輸入會議代碼加入他人發起的會議。',a:0,e:'取得會議代碼或連結就能加入別人開的會議。'},
+{l:8,s:'作業',q:'下列哪一項不是常見的線上會議平台？',o:['Zoom','Adobe Photoshop','Google Meet','Microsoft Teams'],a:1,e:'Adobe Photoshop 主要用於影像編輯與圖片設計。'},
+{l:8,s:'課本',q:'若要使用 Google Meet 發起會議，通常需要先擁有什麼帳號？',o:['Yahoo 帳號','LINE 帳號','Google 帳號','Facebook 帳號'],a:2,e:'Google Meet 是 Google 的服務，發起會議需用 Google 帳號登入。'},
+{l:8,s:'延伸',q:'下列哪一組「全部」都是線上會議平台？',o:['Zoom、Google Meet、Microsoft Teams','Zoom、Photoshop、Dropbox','iCloud、Teams、Udemy','Google Meet、Coursera、TikTok'],a:0,e:'Photoshop 是修圖軟體、Dropbox/iCloud 是雲端儲存、Udemy/Coursera 是學習平台、TikTok 是社群。'},
+{l:8,s:'延伸',q:'在電子郵件架構中，負責儲存、傳送與管理電子郵件資料的是？',o:['用戶端（Client）','伺服器（Server）','印表機','瀏覽器快取'],a:1,e:'課本 p.484 開頭：伺服器負責儲存、傳送與管理電子郵件資料。'},
+{l:9,s:'作業',q:'下列哪一項行為符合資訊財產權的規範？',o:['購買合法軟體並依授權安裝使用','自由轉傳網路圖片未標示出處','購買盜版影片供個人欣賞','未經授權下載電子書供教學使用'],a:0,e:'購買合法軟體並依照授權規定使用，屬於尊重資訊財產權的正確行為。'},
+{l:9,s:'課本',q:'下列哪一項不屬於 PAPA 理論的核心概念？',o:['隱私權（Privacy）','正確性（Accuracy）','財產權（Property）','可負擔性（Affordability）'],a:3,e:'PAPA = 隱私權 Privacy、正確性 Accuracy、財產權 Property、使用權 Accessibility。'},
+{l:9,s:'延伸',q:'PAPA 理論中最後一個「A」代表什麼？',o:['Affordability 可負擔性','Accessibility 使用權','Availability 可用性','Authority 權威性'],a:1,e:'最後的 A 是 Accessibility（使用權／存取權）。Availability 是 CIA 的 A，別搞混。'},
+{l:9,s:'延伸',q:'PAPA 理論中的 Accuracy 指的是？',o:['資訊的正確性','個人隱私','軟體價格','網路速度'],a:0,e:'Accuracy = 正確性，資訊提供者要確保資訊正確。'},
+{l:9,s:'延伸',q:'下列哪一項行為「不」符合資訊財產權規範？',o:['購買正版軟體並依授權使用','使用 CC 授權素材並依條款標示','未經授權下載電子書供教學使用','引用他人圖片時取得授權並標示出處'],a:2,e:'就算目的是教學，未經授權下載電子書仍侵害財產權。'},
+{l:10,s:'作業',t:'tf',q:'瀏覽網頁、使用社群媒體及線上購物等活動，都可能使個人資訊被蒐集。',a:0,e:'Cookie、註冊資料、瀏覽與購物紀錄都會留下個資。'},
+{l:10,s:'課本',t:'tf',q:'只要不上網，就完全不會有個人資料外洩的風險。',a:1,e:'紙本文件遺失、電話詐騙、店家或機構資料外洩，都和自己有沒有上網無關。'},
+{l:10,s:'作業',q:'下列哪一項不是社群媒體使用上的資訊安全建議？',o:['避免過度分享個人資訊','定期檢查隱私設定','接受所有陌生人好友邀請','謹慎回覆與個人資訊有關的訊息'],a:2,e:'接受所有陌生人的好友邀請，會增加詐騙與個資外洩風險。'},
+{l:10,s:'課本',q:'資訊安全 CIA 三原則中的「C」代表何者？',o:['Control（控制）','Confidentiality（機密性）','Compatibility（相容性）','Connectivity（連線性）'],a:1,e:'CIA = Confidentiality 機密性、Integrity 完整性、Availability 可用性。'},
+{l:10,s:'延伸',q:'資訊安全 CIA 三原則中的「I」代表何者？',o:['Internet（網際網路）','Integrity（完整性）','Identity（身分）','Interface（介面）'],a:1,e:'Integrity 完整性：資料不被未經授權地竄改。'},
+{l:10,s:'延伸',q:'資訊安全 CIA 三原則中的「A」代表何者？',o:['Authorization（授權）','Accuracy（正確性）','Availability（可用性）','Accessibility（使用權）'],a:2,e:'CIA 的 A 是 Availability 可用性；Accuracy 與 Accessibility 是 PAPA 的。'},
+{l:10,s:'延伸',q:'駭客入侵網站並竄改商品價格，主要破壞 CIA 的哪一項？',o:['機密性','完整性','可用性','相容性'],a:1,e:'資料被改掉 → 完整性（Integrity）被破壞。'},
+{l:10,s:'延伸',q:'網站遭到 DDoS 攻擊，使用者都連不上，主要破壞 CIA 的哪一項？',o:['機密性','完整性','可用性','連線性'],a:2,e:'服務無法正常使用 → 可用性（Availability）被破壞。'},
+{l:10,s:'延伸',q:'公司的客戶名單被未經授權的人看到，主要破壞 CIA 的哪一項？',o:['機密性','完整性','可用性','控制性'],a:0,e:'資料被不該看的人看到 → 機密性（Confidentiality）被破壞。'},
+{l:10,s:'延伸',q:'下列哪一項「是」正確的社群資安做法？',o:['公開生日與住址方便朋友祝賀','定期檢查隱私設定','陌生人傳來的連結直接點開','所有網站都用同一組密碼'],a:1,e:'定期檢查隱私設定是課本列出的建議，其餘都會增加風險。'},
+{l:11,s:'作業',t:'tf',q:'電子商務只能在特定地點進行，因此容易受到時間與空間限制。',a:1,e:'電子商務的優點正是不受時間與空間限制，隨時隨地都能交易。'},
+{l:11,s:'課本',q:'下列何者屬於電子商務中的網路支付方式？',o:['現金付款','郵寄支票','信用卡線上付款','面交付款'],a:2,e:'只有信用卡線上付款是在網路上完成支付。'},
+{l:11,s:'作業',q:'下面哪一項是網路購物的優勢？',o:['可以輕鬆比較不同商品的價格和規格','必須親自前往商店才能完成購物','商品只能使用現金付款','無法隨時查詢商品資訊'],a:0,e:'B、C、D 都是網路購物「沒有」的限制。'},
+{l:11,s:'延伸',q:'下列哪一個情境最符合 O2O（Online To Offline）？',o:['在實體店看完商品，回家再上網下單','在 App 預約並付款，再到實體店面取餐或接受服務','在網路論壇發表心得文','用 Email 寄履歷給公司'],a:1,e:'O2O：線上提供資訊、預約或交易，再引導消費者到實體店面接受商品或服務。'},
+{l:11,s:'延伸',q:'O2O 的兩個「O」依序代表？',o:['Online → Offline','Offline → Online','Open → Office','Order → Output'],a:0,e:'Online To Offline：從線上導到線下（實體店）。'},
+{l:11,s:'延伸',q:'下列何者「不」屬於網路購物的優勢？',o:['24 小時都能下單','可以查看其他買家評價','必須親自前往商店才能完成購物','方便比較價格'],a:2,e:'必須親自到店是實體購物的限制，不是網購優勢。'},
+{l:12,s:'作業',t:'tf',q:'貨到付款可降低消費者預先付款的疑慮，但商家可能面臨商品拒收與物流成本增加的問題。',a:0,e:'消費者收到貨才付錢比較安心；商家則承擔拒收與來回運費的風險。'},
+{l:12,s:'課本',t:'tf',q:'商家規劃電子商務付款方式時，只需考量手續費，不必考慮消費者的支付偏好。',a:1,e:'付款方式要同時考量手續費與消費者偏好，否則會流失客人。'},
+{l:12,s:'作業',q:'下列哪一項最符合行動商務的特色？',o:['必須親自到實體商店完成付款','僅能透過紙本訂單完成交易','僅能在固定地點使用桌上型電腦交易','利用智慧型手機完成商品查詢、付款與交易'],a:3,e:'行動商務 = 用手機等行動裝置，隨時隨地查詢、付款、交易。'},
+{l:12,s:'延伸',q:'對商家而言，提供「貨到付款」可能面臨哪一種問題？',o:['消費者更擔心預先付款','商品拒收與物流成本增加','完全無法出貨','顧客無法用手機下單'],a:1,e:'消費者若不取貨，商家要負擔退回的物流成本。'},
+{l:12,s:'延伸',q:'對消費者而言，貨到付款最主要的好處是？',o:['可以拿到最低價','降低預先付款的疑慮','不需要運費','可以不用簽收'],a:1,e:'收到商品才付錢，不怕付了錢卻收不到貨。'},
+{l:12,s:'延伸',q:'商家規劃付款方式時，下列何者是較完整的考量？',o:['只看手續費高低','只選自己最方便的方式','同時考量手續費、安全性與消費者支付偏好','只提供現金付款'],a:2,e:'對應是非題第 2 題：不能只看手續費。'},
+{l:13,s:'作業',q:'下列何者為數位學習平台的主要特色？',o:['僅能在教室內上課','不提供任何學習評量功能','學習不受時間與地點限制','只能使用桌上型電腦學習'],a:2,e:'數位學習可隨時隨地用各種裝置學習。'},
+{l:13,s:'課本',q:'小明想利用空閒時間，自行選購並學習 Python 線上課程，哪一個平台最適合？',o:['Udemy','TOCEC','實體補習班','圖書館'],a:0,e:'Udemy 可依需求單門選購課程，適合自學技能。'},
+{l:13,s:'作業',q:'若想修習由國外知名大學開設的線上課程，並有機會取得專業證書，下列哪一個平台最適合？',o:['TOCEC','Coursera','Udemy','Khan Academy'],a:1,e:'Coursera 與國外知名大學合作開課，並提供專業證書。'},
+{l:13,s:'延伸',q:'想免費觀看臺灣各大學的開放式課程，下列哪一個最適合？',o:['Udemy','TOCEC（臺灣開放式課程暨教育聯盟）','Coursera','LinkedIn'],a:1,e:'TOCEC 由臺灣各大學組成，推動開放式課程（OCW）。'},
+{l:13,s:'延伸',q:'Khan Academy（可汗學院）的特色是？',o:['非營利、免費提供數學與科學等課程','只販售付費證照課程','實體補習班','雲端儲存服務'],a:0,e:'可汗學院是非營利組織，課程免費。'},
+{l:14,s:'作業',t:'tf',q:'Google Drive 提供的免費雲端儲存空間僅供 Google Drive 使用，不會與 Gmail 或 Google 相簿共用。',a:1,e:'每個 Google 帳戶的 15 GB 免費空間由雲端硬碟、Gmail、Google 相簿共用。'},
+{l:14,s:'課本',t:'tf',q:'使用 ChatGPT 時，即使回答內容看起來合理，對於涉及學術、法律、醫療或其他重要資訊，仍應進一步查證其正確性。',a:0,e:'AI 可能產生看似合理但錯誤的內容，重要資訊要查證。'},
+{l:14,s:'作業',q:'ChatGPT 是基於下列哪一種人工智慧模型架構所建構？',o:['區塊鏈（Blockchain）','大型語言模型（Large Language Model, LLM）','虛擬實境（Virtual Reality, VR）','雲端運算（Cloud Computing）'],a:1,e:'ChatGPT 是大型語言模型（LLM）。'},
+{l:14,s:'課本',q:'下列哪一項不是常見的雲端儲存服務？',o:['OneDrive','Dropbox','iCloud','Photoshop'],a:3,e:'Photoshop 是影像編輯軟體。'},
+{l:14,s:'延伸',q:'每個 Google 帳戶免費的 15 GB 空間，由哪些服務共用？',o:['只有 Google 雲端硬碟','Google 雲端硬碟、Gmail、Google 相簿','只有 Gmail','YouTube 與 Google 地圖'],a:1,e:'Google 官方說明：15 GB 由雲端硬碟、Gmail、Google 相簿共用。'},
+{l:14,s:'延伸',q:'下列雲端儲存服務與所屬公司的配對，何者正確？',o:['OneDrive — Apple','iCloud — Apple','Dropbox — Google','OneDrive — Google'],a:1,e:'iCloud 屬於 Apple；OneDrive 屬於 Microsoft。'},
+{l:14,s:'延伸',q:'LLM 的英文全名是？',o:['Large Language Model','Local Learning Machine','Linked List Memory','Logic Language Module'],a:0,e:'LLM = Large Language Model 大型語言模型。'},
+{l:15,s:'課本',t:'tf',q:'善用社群平台提供的數據分析工具，可協助經營者了解貼文成效，並據以調整經營策略。',a:0,e:'看觸及、互動等數據再調整內容策略。'},
+{l:15,s:'課本',q:'若想要經營個人品牌並強化專業形象，最適合選擇哪個平台？',o:['YouTube','Facebook','TikTok','LinkedIn'],a:3,e:'LinkedIn 是職場、專業人脈導向的社群平台。'},
+{l:15,s:'課本',q:'當社群平台出現負面評論或公關危機時，較適當的做法為何？',o:['刪除所有留言','完全不回應，等風波過去','即時、誠懇回應並說明處理方式','封鎖所有提出批評的使用者'],a:2,e:'課本答案為 C。照片中 B–D 選項被擋住，此題 B–D 依答案方向重寫。'},
+{l:15,s:'延伸',q:'經營社群時，平台的「數據分析工具」主要用途是？',o:['了解貼文觸及與互動成效以調整策略','刪除負面評論','增加雲端儲存空間','取得他人帳號密碼'],a:0,e:'對應第 15 講是非題第 1 題。'}
+];
+Q.forEach((x,i)=>{x.id=i+1;if(x.t==='tf')x.o=TF;else x.t='mc'});
+
+const KEY='ia-review-v1';
+let st={ans:{},f:'all',shuf:false,pos:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.ans)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isOk=x=>st.ans[x.id]===x.a;
+const FIL=[['all','全部'],['hw','作業題'],['mc','選擇題'],['tf','是非題'],['wrong','錯題本'],['new','未作答']];
+let order=[];
+
+function list(){
+  let a=Q.filter(x=>st.f==='all'||(st.f==='hw'&&x.s==='作業')||(st.f===x.t)||(st.f==='wrong'&&x.id in st.ans&&!isOk(x))||(st.f==='new'&&!(x.id in st.ans))||(st.f==='retry'&&(st.retry||[]).includes(x.id)));
+  if(st.shuf){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}
+  return a;
+}
+function build(){order=list();if(st.pos>order.length)st.pos=0;render()}
+
+function sheet(){
+  $('grid').innerHTML=Q.map(x=>{const c=(x.s==='作業'?' hw':'')+(x.id in st.ans?(isOk(x)?' ok':' bad'):'');return `<button class="bub${c}" data-j="${x.id}" aria-label="第${x.id}題">${x.id}</button>`}).join('');
+  $('sc').textContent=Q.filter(isOk).length;$('tot').textContent=Q.length;
+}
+
+function render(){
+  $('filters').innerHTML=FIL.map(([k,n])=>`<button class="chip${st.f===k?' on':''}" data-f="${k}">${n}</button>`).join('');
+  $('shuf').textContent=st.shuf?'題序：隨機':'題序：依講次';
+  const n=order.length,done=order.filter(x=>x.id in st.ans).length;
+  $('pg').style.width=(n?done/n*100:0)+'%';
+  sheet();
+  if(!n){$('stage').innerHTML=`<div class="empty">${st.f==='wrong'?'錯題本是空的，太好了！':'這個分類沒有題目。'}</div>`;return}
+  if(st.pos>=n){
+    const ok=order.filter(isOk).length,wr=order.filter(x=>x.id in st.ans&&!isOk(x)).length;
+    $('stage').innerHTML=`<div class="qc done"><div class="small">本輪結果</div><div class="big">${ok} / ${n}</div><p>答錯 ${wr} 題・未作答 ${n-done} 題</p><div class="nav"><button class="btn" data-go="restart">從頭再看一次</button><button class="btn p" data-go="wrong"${wr?'':' disabled'}>只練錯題</button></div></div>`;return}
+  const x=order[st.pos],has=x.id in st.ans,ch=st.ans[x.id];
+  const opts=x.o.map((o,i)=>{let c='';if(has){if(i===x.a)c=' right';else if(i===ch)c=' wrong'}const lab=x.t==='tf'?(i?'×':'○'):'ABCD'[i];return `<button class="opt${c}" data-o="${i}"${has?' disabled':''}><span class="l">${lab}</span><span>${esc(x.t==='tf'?(i?'錯誤':'正確'):o)}</span></button>`}).join('');
+  const ex=has?`<div class="exp ${ch===x.a?'y':'n'}"><b>${ch===x.a?'答對了':'答案是 '+(x.t==='tf'?(x.a?'×':'○'):'('+'ABCD'[x.a]+')')}</b>${esc(x.e)}</div>`:'';
+  $('stage').innerHTML=`<div class="qc"><div class="qmeta"><span>${st.pos+1} / ${n}</span><span>${L[x.l]}</span><span class="${x.s==='作業'?'t':''}">${x.s==='作業'?'★ 作業題':x.s==='課本'?'課本原題':'延伸題'}</span><span>${x.t==='tf'?'是非題':'選擇題'}</span></div><div class="qtext">${esc(x.q)}</div>${opts}${ex}<div class="nav"><button class="btn" data-go="prev"${st.pos?'':' disabled'}>上一題</button><button class="btn p" data-go="next">${st.pos===n-1?'看結果':'下一題'}</button></div></div>`;
+}
+
+function view(){
+  const v=(location.hash||'#review').slice(1),ok=['review','quiz','traps'].includes(v)?v:'review';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+ok));
+  document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===ok));
+}
+
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('button');if(!t)return;
+  if(t.dataset.f){st.f=t.dataset.f;st.pos=0;save();build()}
+  else if(t.id==='shuf'){st.shuf=!st.shuf;st.pos=0;save();build()}
+  else if(t.dataset.o!==undefined){const x=order[st.pos];st.ans[x.id]=+t.dataset.o;save();render()}
+  else if(t.dataset.go==='prev'){st.pos--;render();$('v-quiz').scrollIntoView({block:'start'})}
+  else if(t.dataset.go==='next'){st.pos++;save();render();$('v-quiz').scrollIntoView({block:'start'})}
+  else if(t.dataset.go==='restart'){st.pos=0;render()}
+  else if(t.dataset.go==='wrong'){st.retry=order.filter(x=>x.id in st.ans&&!isOk(x)).map(x=>x.id);st.retry.forEach(id=>delete st.ans[id]);st.f='retry';st.pos=0;save();build()}
+  else if(t.dataset.j){st.f='all';st.shuf=false;build();st.pos=order.findIndex(x=>x.id===+t.dataset.j);render();location.hash='quiz';view();$('v-quiz').scrollIntoView({block:'start'})}
+  else if(t.id==='reset'){st.ans={};st.pos=0;save();build()}
+});
+window.addEventListener('hashchange',view);
+view();build();
+}
+</script>
+</body>
+</html>
